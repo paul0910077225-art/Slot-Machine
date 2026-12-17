@@ -156,7 +156,7 @@
       const creditsEl=document.getElementById('credits'),betEl=document.getElementById('bet'),winEl=document.getElementById('lastWin'),resultEl=document.getElementById('result');
       const multiplierEl=document.getElementById('multiplier'),machineNameEl=document.getElementById('machineName'),liveStatusEl=document.getElementById('liveStatus');
       const spinBtn=document.getElementById('spinBtn'),downBtn=document.getElementById('betDown'),upBtn=document.getElementById('betUp'),machine=document.getElementById('machine');
-      const bets=[5,10,25,50,100];
+      const bets=[5,10,25,50,100,250,500,1000];
       const storageKey='lucky7-slot-save-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}
       let credits=Number.isInteger(saved.credits)&&saved.credits>=0?saved.credits:1000,bet=bets.includes(saved.bet)?saved.bet:25,busy=false,sound=false,audio;
       function saveGame(){if(!Number.isSafeInteger(credits)||credits<0)credits=1000;if(!bets.includes(bet))bet=25;try{localStorage.setItem(storageKey,JSON.stringify({credits,bet}))}catch{}}
