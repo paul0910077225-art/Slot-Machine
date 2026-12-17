@@ -84,12 +84,8 @@
     .spin-btn:active:not(:disabled){transform:translateY(0)}
     .spin-btn:disabled{filter:saturate(.4)}
     .below{width:min(100%,690px);display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#797582;font-size:10px;letter-spacing:.05em}
-    .below-actions{display:flex;align-items:center;gap:12px}
     .reset-btn{border:0;background:transparent;color:#9d98a1;text-decoration:underline;text-decoration-color:#706b77;cursor:pointer;font-size:10px;padding:6px}
     .reset-btn:hover{color:#f0d49b}
-    .refill-btn{color:#f0d080;text-decoration:none}
-    .refill-btn:hover{color:#fff0b5}
-    button[hidden]{display:none!important}
     .payout{width:min(100%,690px);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:12px 16px;border-top:1px solid #ffffff0b;border-bottom:1px solid #ffffff0b;color:#898590;font-size:10px;letter-spacing:.05em;flex-wrap:wrap}
     .payout strong{font:500 11px "DM Mono",monospace;color:#e9d5ae}
     .payout .divider{height:13px;width:1px;background:#ffffff20}
@@ -140,7 +136,7 @@
           </div>
         </div>
       </section>
-      <div class="below"><span>僅供娛樂 · 餘額自動保存</span><div class="below-actions"><button class="reset-btn refill-btn" id="refillBtn" hidden>免費補充 1,000 枚</button><button class="reset-btn" id="resetBtn">重新開始</button></div></div>
+      <div class="below"><span>僅供娛樂 · 餘額自動保存</span><button class="reset-btn" id="resetBtn">重新開始</button></div>
       <div class="payout"><span class="payout-title">派彩方式</span><span>左起連續 3／4／5 欄</span><i class="divider"></i><span>基礎派彩 <strong>×2／×5／×12 起</strong></span><i class="divider"></i><span>倍率符號 <strong>×2・×3・×5</strong></span></div>
       <div style="margin-top:11px;color:#686571;font-size:10px;letter-spacing:.04em">按 <span class="keyboard">SPACE</span> 快速旋轉</div>
     </main>
@@ -159,12 +155,12 @@
       const machineOptions=Array.from(document.querySelectorAll('.machine-option'));
       const creditsEl=document.getElementById('credits'),betEl=document.getElementById('bet'),winEl=document.getElementById('lastWin'),resultEl=document.getElementById('result');
       const multiplierEl=document.getElementById('multiplier'),machineNameEl=document.getElementById('machineName'),liveStatusEl=document.getElementById('liveStatus');
-      const spinBtn=document.getElementById('spinBtn'),downBtn=document.getElementById('betDown'),upBtn=document.getElementById('betUp'),machine=document.getElementById('machine'),refillBtn=document.getElementById('refillBtn');
+      const spinBtn=document.getElementById('spinBtn'),downBtn=document.getElementById('betDown'),upBtn=document.getElementById('betUp'),machine=document.getElementById('machine');
       const bets=[5,10,25,50,100];
       const storageKey='lucky7-slot-save-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}
       let credits=Number.isInteger(saved.credits)&&saved.credits>=0?saved.credits:1000,bet=bets.includes(saved.bet)?saved.bet:25,busy=false,sound=false,audio;
       function saveGame(){try{localStorage.setItem(storageKey,JSON.stringify({credits,bet}))}catch{}}
-      function render(){saveGame();creditsEl.innerHTML=credits.toLocaleString('en-US')+'<small>枚</small>';betEl.textContent=bet;downBtn.disabled=busy||bet===bets[0];upBtn.disabled=busy||bet===bets[bets.length-1];spinBtn.disabled=busy||credits<bet;refillBtn.hidden=credits>=bet;refillBtn.disabled=busy;machineOptions.forEach(button=>button.disabled=busy);}
+      function render(){saveGame();creditsEl.innerHTML=credits.toLocaleString('en-US')+'<small>枚</small>';betEl.textContent=bet;downBtn.disabled=busy||bet===bets[0];upBtn.disabled=busy||bet===bets[bets.length-1];spinBtn.disabled=busy||credits<bet;machineOptions.forEach(button=>button.disabled=busy);}
       function chirp(freq=440,duration=.09){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
       function selectMachine(key){if(busy||!machines[key]||key===activeMachine)return;activeMachine=key;const config=machines[key];symbols=config.symbols;machine.dataset.theme=key;machine.setAttribute('aria-label',config.title+'拉霸機');document.title=config.title+' — LUCKY 7';document.getElementById('gameEyebrow').textContent=config.eyebrow;document.getElementById('gameTitle').textContent=config.title;document.getElementById('gameSubtitle').textContent=config.subtitle;document.getElementById('footerMessage').innerHTML=config.footer+' &nbsp;✦&nbsp; 僅供娛樂・虛擬代幣';machineNameEl.textContent=config.label;liveStatusEl.textContent=config.status;machineOptions.forEach(button=>{const active=button.dataset.machine===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});cells.flat().forEach(cell=>cell.classList.remove('winner','active'));Array.from({length:5},()=>Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)])).forEach((column,i)=>column.forEach((tile,row)=>showTile(cells[i][row],tile)));multiplierEl.textContent='×1';winEl.innerHTML='—<small>枚</small>';resultEl.className='result';resultEl.textContent='已切換至 '+config.title+'，開始旋轉吧！';machine.classList.remove('jackpot')}
       function weightedPick(items,weights){let roll=Math.random()*weights.reduce((sum,value)=>sum+value,0);for(let i=0;i<items.length;i++){roll-=weights[i];if(roll<0)return items[i]}return items[items.length-1]}
@@ -185,7 +181,6 @@
       document.getElementById('betUp').addEventListener('click',()=>{const i=bets.indexOf(bet);if(i<bets.length-1){bet=bets[i+1];render()}});
       machineOptions.forEach(button=>button.addEventListener('click',()=>selectMachine(button.dataset.machine)));
       spinBtn.addEventListener('click',spin);
-      refillBtn.addEventListener('click',()=>{if(busy)return;credits+=1000;resultEl.className='result';resultEl.textContent='已補充 1,000 枚代幣，繼續享受遊戲！';render()});
       document.getElementById('resetBtn').addEventListener('click',()=>{if(busy)return;credits=1000;bet=25;multiplierEl.textContent='×1';winEl.innerHTML='—<small>枚</small>';resultEl.className='result';resultEl.textContent='已重新開始，祝你好運！';machine.classList.remove('jackpot');render()});
       document.getElementById('soundBtn').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'♫':'♩';e.currentTarget.setAttribute('aria-label',sound?'關閉音效':'開啟音效');if(sound)chirp(520,.12)});
       document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!['BUTTON','INPUT'].includes(document.activeElement.tagName)){e.preventDefault();spin()}});
