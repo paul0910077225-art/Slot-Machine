@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101724">
+  <title>賽特神殿 — 埃及主題拉霸</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#101724;--panel:#111a27;--line:rgba(224,194,119,.18);--gold:#e7c16f;--muted:#a1a7ad;--pink:#ffbf64;--green:#8fe1d2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:#fff6df;font-family:"DM Sans","Noto Sans TC",sans-serif;background:radial-gradient(ellipse at 50% 42%,#25383b 0,#17232c 34%,#101724 73%);overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.42}
+    body:before{width:520px;height:520px;left:-280px;top:10%;background:radial-gradient(circle,#8a62301c 0,#8a623000 70%)}
+    body:after{width:560px;height:560px;right:-290px;bottom:-10%;background:radial-gradient(circle,#2e9b9b24 0,transparent 70%)}
+    button{font:inherit;color:inherit}
+    .page{position:relative;z-index:1;max-width:1100px;margin:auto;padding:24px 32px 28px;min-height:100vh;display:flex;flex-direction:column}
+    header{height:45px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.2em;color:#f5d995}
+    .brand-icon{width:30px;height:30px;border:1px solid #c39c52;border-radius:9px;display:grid;place-items:center;color:#57cbc3;font-size:18px;box-shadow:inset 0 0 12px #efb75822}
+    .header-right{display:flex;align-items:center;gap:19px;color:var(--muted);font-size:11px;letter-spacing:.12em}
+    .sound-btn{border:1px solid var(--line);background:#ffffff08;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px;transition:.2s}
+    .sound-btn:hover{border-color:#f6ca7a80;color:var(--gold)}
+    main{width:min(100%,720px);margin:auto;display:flex;flex-direction:column;align-items:center;padding:24px 0 28px}
+    .eyebrow{font:500 10px "DM Mono",monospace;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:11px}
+    .eyebrow:before,.eyebrow:after{content:"";width:24px;height:1px;background:#f6ca7a66}
+    .picker-heading{width:min(100%,690px);font-size:10px;color:#9fa3aa;letter-spacing:.16em;margin-bottom:8px}
+    .machine-picker{width:min(100%,690px);display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:23px}
+    .machine-option{min-width:0;min-height:67px;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 13px;border:1px solid #ffffff19;border-radius:10px;background:linear-gradient(145deg,#ffffff0a,#ffffff04);cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+    .machine-option:hover:not(:disabled){transform:translateY(-2px);border-color:#e7c16f88}
+    .machine-option.active{border-color:#e7c16f;background:linear-gradient(145deg,#e7c16f20,#ffffff08);box-shadow:0 0 17px #e7c16f17,inset 0 1px #fff2}
+    .option-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #ffffff1b;border-radius:9px;background:#0002;font-size:20px}
+    .option-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+    .option-copy strong{font-size:11px;color:#f5e4bf;letter-spacing:.05em;white-space:nowrap}
+    .option-copy small{font-size:9px;color:#9697a0;white-space:nowrap}
+    h1{font-size:clamp(29px,5vw,43px);letter-spacing:.12em;margin:12px 0 6px;font-weight:700;text-shadow:0 3px 24px #f8c96b33}
+    .subtitle{font-size:12px;color:var(--muted);letter-spacing:.06em;margin:0 0 30px}
+    .machine{width:min(100%,690px);position:relative;padding:18px;background:linear-gradient(145deg,#f0d184,#77603d 7%,#263a3b 13%,#15212a 34%,#111923 70%,#263a3b 89%,#d5aa5a 96%,#fff0bd);border-radius:20px;box-shadow:0 24px 80px #000b,0 0 0 1px #fff0c23d,inset 0 1px #fff8,0 0 56px #37aca51a}
+    .machine-inner{border-radius:12px;padding:23px 24px 21px;background:linear-gradient(160deg,#1a2830,#111923 72%);border:1px solid #e7c16f44;box-shadow:inset 0 0 35px #0008}
+    .machine[data-theme="gems"]{background:linear-gradient(145deg,#eac775,#644b73 7%,#342344 13%,#24182e 34%,#171522 70%,#342344 89%,#c99d55 96%,#ffe8b2);box-shadow:0 24px 80px #000b,0 0 0 1px #fff0c23d,inset 0 1px #fff8,0 0 56px #b85ef51a}
+    .machine[data-theme="gems"] .machine-inner{background:linear-gradient(160deg,#2a2036,#171522 72%);border-color:#cf9bf366}
+    .machine[data-theme="gems"] .slot-cell{background:linear-gradient(180deg,#49335b,#c0a2c1 15%,#fff0d9 49%,#c0a2c1 85%,#49335b);border-color:#765980}
+    .machine[data-theme="gems"] .slot-cell.multiplier{background:linear-gradient(160deg,#fff0ae,#e4ad40 52%,#a56d21);border-color:#ffe69a}
+    .machine[data-theme="reef"]{background:linear-gradient(145deg,#e8d087,#287277 7%,#14545d 13%,#103c4a 34%,#10232f 70%,#14545d 89%,#c99d55 96%,#fff0bd);box-shadow:0 24px 80px #000b,0 0 0 1px #fff0c23d,inset 0 1px #fff8,0 0 56px #24d7d01a}
+    .machine[data-theme="reef"] .machine-inner{background:linear-gradient(160deg,#17414a,#10232f 72%);border-color:#65d4ce55}
+    .machine[data-theme="reef"] .slot-cell{background:linear-gradient(180deg,#174b59,#99c8bc 15%,#f2f3dc 49%,#99c8bc 85%,#174b59);border-color:#487d7f}
+    .machine[data-theme="reef"] .slot-cell.multiplier{background:linear-gradient(160deg,#fff0ae,#e4ad40 52%,#a56d21);border-color:#ffe69a}
+    .machine-top{display:flex;justify-content:space-between;align-items:center;padding:0 2px 17px}
+    .machine-name{font:500 10px "DM Mono",monospace;color:#d4bf91;letter-spacing:.2em}
+    .live{font:10px "DM Mono",monospace;color:#9ce2b8;letter-spacing:.13em;display:flex;align-items:center;gap:7px}
+    .live:before{content:"";width:6px;height:6px;border-radius:50%;background:#91e0ac;box-shadow:0 0 10px #91e0ac}
+    .reels-wrap{position:relative;padding:13px;border-radius:9px;background:linear-gradient(180deg,#080e17,#12202a 50%,#080e17);border:1px solid #d8b8668c;box-shadow:inset 0 4px 14px #000a,0 0 0 4px #ffffff04;overflow:hidden}
+    .reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+    .reel{min-width:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;position:relative;overflow:hidden;user-select:none}
+    .slot-cell{min-width:0;min-height:70px;display:grid;place-items:center;border-radius:5px;background:linear-gradient(180deg,#233b45,#bca46f 15%,#fff1cf 49%,#bca46f 85%,#233b45);border:1px solid #75613f;color:#15202a;font-size:clamp(29px,5.5vw,47px);text-shadow:0 3px 0 #ffffff99,0 6px 10px #453b3377;position:relative;overflow:hidden}
+    .slot-cell.multiplier{font:800 clamp(15px,2.6vw,22px) "DM Mono",monospace;color:#4b3010;text-shadow:0 1px #fff4bd;background:linear-gradient(160deg,#fff0ae,#e4ad40 52%,#a56d21);border-color:#ffe69a;box-shadow:inset 0 1px #fff9,0 0 9px #ffcb5944}
+    .slot-cell.multiplier.active{animation:winPulse .45s ease-in-out infinite alternate}
+    .slot-cell.winner{z-index:2;border-color:#fff4b0;box-shadow:0 0 0 2px #ffe889,0 0 20px #ffd450,inset 0 0 24px #fff1a266;animation:winPulse .45s ease-in-out infinite alternate}
+    @keyframes winPulse{to{filter:brightness(1.42);transform:scale(1.055)}}
+    .reel.spinning .slot-cell{animation:roll .14s linear infinite;filter:blur(1.2px)}
+    @keyframes roll{0%{transform:translateY(-9px)}100%{transform:translateY(9px)}}
+    .payline{height:1px;position:absolute;left:9px;right:9px;top:50%;background:#ed727867;box-shadow:0 0 8px #ec637d66;z-index:2;pointer-events:none}
+    .bulbs{display:flex;justify-content:space-around;padding:12px 12px 0}
+    .bulb{width:5px;height:5px;border-radius:50%;background:#5dd7ce;box-shadow:0 0 8px #5dd7ce88;opacity:.7}
+    .machine.jackpot .bulb{animation:blink .27s alternate infinite}
+    @keyframes blink{to{opacity:1;box-shadow:0 0 15px #ffe099,0 0 25px #ffcf6b}}
+    .result{min-height:24px;height:auto;margin:15px 0 11px;text-align:center;color:#c5c0c6;font-size:13px;line-height:1.65;letter-spacing:.03em}
+    .result.win{color:var(--green);text-shadow:0 0 18px #7dedb344}.result.jackpot{color:var(--gold);font-weight:700}
+    .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .stat{background:linear-gradient(145deg,#ffffff0b,#ffffff03);border:1px solid #e4c77420;border-radius:8px;padding:12px 15px}
+    .stat-label{color:#9995a1;font-size:10px;letter-spacing:.16em;margin-bottom:5px}
+    .stat-value{font:500 21px "DM Mono",monospace;letter-spacing:.03em;color:#fff3dc}
+    .stat-value small{font:11px "DM Sans",sans-serif;color:#a29ba2;margin-left:5px}
+    .controls{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;margin-top:13px}
+    .bet-control{border:1px solid #ffffff17;background:#ffffff08;border-radius:11px;display:flex;align-items:center;justify-content:space-between;padding:6px 7px 6px 14px}
+    .bet-caption{font-size:10px;color:#aaa4ae;letter-spacing:.13em;white-space:nowrap}
+    .bet-actions{display:flex;align-items:center;gap:8px}
+    .bet-num{font:500 17px "DM Mono",monospace;min-width:27px;text-align:center;color:#f3ddb5}
+    .bet-btn{width:31px;height:31px;border-radius:8px;border:1px solid #ffffff18;background:#ffffff0a;color:#e9d8bc;cursor:pointer;font-size:17px;transition:.15s}
+    .bet-btn:hover:not(:disabled){background:#ffffff16;border-color:#d5b47788}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    .spin-btn{border:1px solid #ffe8a5;border-radius:8px;background:linear-gradient(110deg,#f5dc96,#c89847);color:#201b12;font-size:14px;font-weight:800;letter-spacing:.22em;cursor:pointer;box-shadow:0 5px 18px #d6a54e30,inset 0 1px #fff9;transition:transform .15s,filter .15s;min-height:54px}
+    .spin-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 24px #d6a54e4d,inset 0 1px #fff9}
+    .spin-btn:active:not(:disabled){transform:translateY(0)}
+    .spin-btn:disabled{filter:saturate(.4)}
+    .below{width:min(100%,590px);display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#797582;font-size:10px;letter-spacing:.05em}
+    .reset-btn{border:0;background:transparent;color:#9d98a1;text-decoration:underline;text-decoration-color:#706b77;cursor:pointer;font-size:10px;padding:6px}
+    .reset-btn:hover{color:#f0d49b}
+    .payout{width:min(100%,690px);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:12px 16px;border-top:1px solid #ffffff0b;border-bottom:1px solid #ffffff0b;color:#898590;font-size:10px;letter-spacing:.05em;flex-wrap:wrap}
+    .payout strong{font:500 11px "DM Mono",monospace;color:#e9d5ae}
+    .payout .divider{height:13px;width:1px;background:#ffffff20}
+    .payout-title{color:#bbb3aa;letter-spacing:.15em}
+    .keyboard{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff22;border-radius:4px;padding:2px 5px;color:#beb8c0;font:10px "DM Mono",monospace}
+    footer{margin-top:auto;padding-top:18px;text-align:center;color:#5e5c68;font-size:10px;letter-spacing:.04em}
+    @media(max-width:600px){.page{padding:17px 13px 20px}.header-right{gap:10px}.machine-picker{gap:5px;margin-bottom:18px}.machine-option{min-height:72px;padding:8px 5px;flex-direction:column;justify-content:center;gap:4px;text-align:center}.option-icon{width:27px;height:27px;font-size:16px}.option-copy{gap:2px;align-items:center}.option-copy strong{font-size:10px}.option-copy small{font-size:8px;white-space:normal;line-height:1.2}.machine{padding:9px;border-radius:16px}.machine-inner{padding:16px 9px 14px}.slot-cell{min-height:clamp(48px,16vw,67px);font-size:clamp(22px,7vw,36px)}.slot-cell.multiplier{font-size:clamp(12px,3.8vw,18px)}.reels{gap:4px}.reels-wrap{padding:7px}.stats{grid-template-columns:1fr 1fr;gap:7px}.stat{padding:10px}.stat:last-child{grid-column:1/-1}.stat-value{font-size:18px}.controls{grid-template-columns:1fr;}.spin-btn{grid-row:1}.bet-control{min-height:48px}.payout{gap:7px}main{padding-top:20px}.subtitle{margin-bottom:23px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-icon">✦</span><span>LUCKY 7</span></div>
+      <div class="header-right"><span>拉霸大廳</span><button class="sound-btn" id="soundBtn" aria-label="開啟音效" title="音效開關">♩</button></div>
+    </header>
+    <main>
+      <div class="picker-heading">選擇機台</div>
+      <div class="machine-picker" role="group" aria-label="選擇拉霸機台">
+        <button class="machine-option active" type="button" data-machine="set" aria-pressed="true"><span class="option-icon">☥</span><span class="option-copy"><strong>賽特神殿</strong><small>均衡派彩</small></span></button>
+        <button class="machine-option" type="button" data-machine="gems" aria-pressed="false"><span class="option-icon">💎</span><span class="option-copy"><strong>寶石狂潮</strong><small>較常出金・小獎</small></span></button>
+        <button class="machine-option" type="button" data-machine="reef" aria-pressed="false"><span class="option-icon">🐙</span><span class="option-copy"><strong>深海秘寶</strong><small>較少出金・高獎</small></span></button>
+      </div>
+      <div class="eyebrow" id="gameEyebrow">TEMPLE OF SET</div>
+      <h1 id="gameTitle">賽特之力</h1>
+      <p class="subtitle" id="gameSubtitle">喚醒沙漠之神，迎接法老的祝福</p>
+
+      <section class="machine" id="machine" aria-label="拉霸機">
+        <div class="machine-inner">
+          <div class="machine-top"><span class="machine-name" id="machineName">ANCIENT EGYPT &nbsp;·&nbsp; 賽特神殿</span><span class="live" id="liveStatus">TEMPLE OPEN</span></div>
+          <div class="reels-wrap"><div class="reels" id="reels" aria-label="五欄三列拉霸盤面">
+            <div class="reel" id="reel0" aria-label="第一欄"><div class="slot-cell">🐺</div><div class="slot-cell">👁️</div><div class="slot-cell">🏺</div></div>
+            <div class="reel" id="reel1" aria-label="第二欄"><div class="slot-cell">🪲</div><div class="slot-cell">☥</div><div class="slot-cell">💎</div></div>
+            <div class="reel" id="reel2" aria-label="第三欄"><div class="slot-cell">🏺</div><div class="slot-cell">🪲</div><div class="slot-cell">🐺</div></div>
+            <div class="reel" id="reel3" aria-label="第四欄"><div class="slot-cell">💎</div><div class="slot-cell">👁️</div><div class="slot-cell">7️⃣</div></div>
+            <div class="reel" id="reel4" aria-label="第五欄"><div class="slot-cell">☥</div><div class="slot-cell">🪲</div><div class="slot-cell">🏺</div></div>
+          </div></div>
+          <div class="bulbs" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+          <div class="result" id="result" aria-live="polite">準備好了嗎？試試你的手氣。</div>
+          <div class="stats">
+            <div class="stat"><div class="stat-label">CREDITS　餘額</div><div class="stat-value" id="credits">1,000<small>枚</small></div></div>
+            <div class="stat"><div class="stat-label">MULTIPLIER　盤面倍率</div><div class="stat-value" id="multiplier">×1</div></div>
+            <div class="stat"><div class="stat-label">LAST WIN　上次贏得</div><div class="stat-value" id="lastWin">—<small>枚</small></div></div>
+          </div>
+          <div class="controls">
+            <div class="bet-control"><span class="bet-caption">下注 BET</span><div class="bet-actions"><button class="bet-btn" id="betDown" aria-label="減少下注">−</button><span class="bet-num" id="bet">25</span><button class="bet-btn" id="betUp" aria-label="增加下注">+</button></div></div>
+            <button class="spin-btn" id="spinBtn">SPIN &nbsp;旋轉</button>
+          </div>
+        </div>
+      </section>
+      <div class="below"><span>僅供娛樂 · 使用虛擬代幣</span><button class="reset-btn" id="resetBtn">重新開始</button></div>
+      <div class="payout"><span class="payout-title">派彩方式</span><span>左起連續 3／4／5 欄</span><i class="divider"></i><span>基礎派彩 <strong>×2／×5／×12 起</strong></span><i class="divider"></i><span>倍率符號 <strong>×2・×3・×5</strong></span></div>
+      <div style="margin-top:11px;color:#686571;font-size:10px;letter-spacing:.04em">按 <span class="keyboard">SPACE</span> 快速旋轉</div>
+    </main>
+    <footer id="footerMessage">願賽特指引你的命運 &nbsp;✦&nbsp; 僅供娛樂・虛擬代幣</footer>
+  </div>
+  <script>
+    (()=>{
+      const machines={
+        set:{title:'賽特之力',eyebrow:'TEMPLE OF SET',subtitle:'喚醒沙漠之神，迎接法老的祝福',label:'ANCIENT EGYPT　·　賽特神殿',status:'TEMPLE OPEN',footer:'願賽特指引你的命運',hitChance:.28,payoutScale:1,multiplierChance:.07,symbolWeights:[22,18,16,14,12,10,8],multiplierWeights:[68,26,6],winWeights:[24,20,18,14,10,8,6],lengthWeights:[76,19,5],symbols:['🐺','🪲','👁️','☥','🏺','💎','7️⃣']},
+        gems:{title:'寶石狂潮',eyebrow:'JEWEL RUSH',subtitle:'深入水晶礦脈，收集璀璨寶石',label:'CRYSTAL MINE　·　寶石礦坑',status:'GEMS ONLINE',footer:'願寶石帶來滿滿好運',hitChance:.45,payoutScale:.65,multiplierChance:.055,symbolWeights:[33,22,16,11,8,6,4],multiplierWeights:[78,19,3],winWeights:[34,25,18,11,6,4,2],lengthWeights:[89,10,1],symbols:['🔷','💜','🔴','🪙','👑','💎','7️⃣']},
+        reef:{title:'深海秘寶',eyebrow:'ABYSSAL TREASURE',subtitle:'潛入蔚藍深海，尋找失落寶藏',label:'OCEAN DEPTHS　·　深海秘寶',status:'TREASURE BELOW',footer:'願海潮帶來豐盛收穫',hitChance:.16,payoutScale:1.65,multiplierChance:.09,symbolWeights:[10,12,13,15,16,18,16],multiplierWeights:[54,32,14],winWeights:[8,10,12,15,18,20,19],lengthWeights:[64,25,11],symbols:['🐚','🐠','🦀','🐙','🪸','💎','7️⃣']}
+      };
+      let activeMachine='set',symbols=machines.set.symbols;
+      const reels=[0,1,2,3,4].map(i=>document.getElementById('reel'+i));
+      const cells=reels.map(reel=>Array.from(reel.querySelectorAll('.slot-cell')));
+      const machineOptions=Array.from(document.querySelectorAll('.machine-option'));
+      const creditsEl=document.getElementById('credits'),betEl=document.getElementById('bet'),winEl=document.getElementById('lastWin'),resultEl=document.getElementById('result');
+      const multiplierEl=document.getElementById('multiplier'),machineNameEl=document.getElementById('machineName'),liveStatusEl=document.getElementById('liveStatus');
+      const spinBtn=document.getElementById('spinBtn'),downBtn=document.getElementById('betDown'),upBtn=document.getElementById('betUp'),machine=document.getElementById('machine');
+      let credits=1000,bet=25,busy=false,sound=false,audio;
+      const bets=[5,10,25,50,100];
+      function render(){creditsEl.innerHTML=credits.toLocaleString('en-US')+'<small>枚</small>';betEl.textContent=bet;downBtn.disabled=busy||bet===bets[0];upBtn.disabled=busy||bet===bets[bets.length-1];spinBtn.disabled=busy||credits<bet;machineOptions.forEach(button=>button.disabled=busy);}
+      function chirp(freq=440,duration=.09){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
+      function selectMachine(key){if(busy||!machines[key]||key===activeMachine)return;activeMachine=key;const config=machines[key];symbols=config.symbols;machine.dataset.theme=key;machine.setAttribute('aria-label',config.title+'拉霸機');document.title=config.title+' — LUCKY 7';document.getElementById('gameEyebrow').textContent=config.eyebrow;document.getElementById('gameTitle').textContent=config.title;document.getElementById('gameSubtitle').textContent=config.subtitle;document.getElementById('footerMessage').innerHTML=config.footer+' &nbsp;✦&nbsp; 僅供娛樂・虛擬代幣';machineNameEl.textContent=config.label;liveStatusEl.textContent=config.status;machineOptions.forEach(button=>{const active=button.dataset.machine===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});cells.flat().forEach(cell=>cell.classList.remove('winner','active'));Array.from({length:5},()=>Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)])).forEach((column,i)=>column.forEach((tile,row)=>showTile(cells[i][row],tile)));multiplierEl.textContent='×1';winEl.innerHTML='—<small>枚</small>';resultEl.className='result';resultEl.textContent='已切換至 '+config.title+'，開始旋轉吧！';machine.classList.remove('jackpot')}
+      function weightedPick(items,weights){let roll=Math.random()*weights.reduce((sum,value)=>sum+value,0);for(let i=0;i<items.length;i++){roll-=weights[i];if(roll<0)return items[i]}return items[items.length-1]}
+      function randomTile(){const config=machines[activeMachine];if(Math.random()<config.multiplierChance)return weightedPick(['M2','M3','M5'],config.multiplierWeights);return weightedPick(symbols,config.symbolWeights)}
+      function randomGrid(){return Array.from({length:5},()=>Array.from({length:3},randomTile))}
+      function makeGrid(){const config=machines[activeMachine];if(Math.random()<config.hitChance){const grid=randomGrid(),symbol=weightedPick(symbols,config.winWeights),reelCount=weightedPick([3,4,5],config.lengthWeights);for(let col=0;col<reelCount;col++)grid[col][Math.floor(Math.random()*3)]=symbol;return grid}for(let attempt=0;attempt<500;attempt++){const grid=randomGrid();if(!payoutFor(grid,getMultiplier(grid)).amount)return grid}return Array.from({length:5},(_,col)=>Array.from({length:3},()=>symbols[(col<2?col:col===2?4:col===3?0:2)+Math.floor(Math.random()*2)]))}
+      function showTile(cell,tile){cell.textContent=tile[0]==='M'?'×'+tile.slice(1):tile;cell.classList.toggle('multiplier',tile[0]==='M')}
+      function getMultiplier(grid){return Math.min(10,grid.flat().reduce((n,tile)=>tile[0]==='M'?n*Number(tile.slice(1)):n,1))}
+      function payoutFor(grid,multiplier){const pays=[[0,0,2,5,12],[0,0,2,5,12],[0,0,3,6,15],[0,0,3,7,18],[0,0,3,8,20],[0,0,5,12,30],[0,0,8,20,50]],scale=machines[activeMachine].payoutScale;let base=0,waysWon=0,bestReels=0;const hits=[];symbols.forEach((symbol,index)=>{let ways=1,matched=0;for(let col=0;col<5;col++){const count=grid[col].filter(tile=>tile===symbol).length;if(!count)break;ways*=count;matched++}if(matched>=3){const prize=bet*pays[index][matched]*ways;base+=prize;waysWon+=ways;bestReels=Math.max(bestReels,matched);hits.push({symbol,reels:matched,ways,amount:Math.round(prize*multiplier*scale)})}});return{amount:Math.round(base*multiplier*scale),waysWon,bestReels,hits}}
+      function spin(){if(busy||credits<bet)return;busy=true;credits-=bet;render();resultEl.className='result';resultEl.textContent='轉動中…';machine.classList.remove('jackpot');cells.flat().forEach(cell=>cell.classList.remove('winner','active'));reels.forEach(r=>r.classList.add('spinning'));chirp(250,.12);
+        const grid=makeGrid();
+        const spinStarted=performance.now(),stopTimes=reels.map((_,i)=>650+i*230),rollerTimers=Array(5);
+        function roll(i){const progress=Math.min((performance.now()-spinStarted)/stopTimes[i],1),delay=45+Math.round(140*progress*progress*progress);rollerTimers[i]=setTimeout(()=>{cells[i].forEach(cell=>showTile(cell,randomTile()));roll(i)},delay)}
+        reels.forEach((_,i)=>roll(i));
+        grid.forEach((column,i)=>setTimeout(()=>{clearTimeout(rollerTimers[i]);reels[i].classList.remove('spinning');column.forEach((tile,row)=>showTile(cells[i][row],tile));chirp(350+i*75,.12);if(i===4){const multiplier=getMultiplier(grid),win=payoutFor(grid,multiplier);multiplierEl.textContent='×'+multiplier;winEl.innerHTML=win.amount?win.amount.toLocaleString('en-US')+'<small>枚</small>':'0<small>枚</small>';credits+=win.amount;cells.flat().forEach(cell=>{if(cell.classList.contains('multiplier'))cell.classList.add('active')});if(win.amount){win.hits.forEach(hit=>{for(let col=0;col<hit.reels;col++)cells[col].forEach((cell,row)=>{if(grid[col][row]===hit.symbol)cell.classList.add('winner')})});const detail=win.hits.map(hit=>hit.symbol+' '+hit.reels+'欄').join('　');resultEl.textContent=detail+'　×'+multiplier+' 倍率　+ '+win.amount.toLocaleString('en-US')+' 枚';resultEl.className='result '+(win.bestReels===5&&multiplier>=5?'jackpot':'win');if(win.bestReels===5&&multiplier>=5)machine.classList.add('jackpot');chirp(660+multiplier*20,.3)}else{resultEl.textContent=multiplier>1?'倍率 ×'+multiplier+' 已啟動，可惜沒有連線，再試一次？':credits<bet?'餘額不足，請重新開始。':'差一點點，再試一次？';chirp(180,.16)}busy=false;render()}},stopTimes[i]));
+      }
+      document.getElementById('betDown').addEventListener('click',()=>{const i=bets.indexOf(bet);if(i>0){bet=bets[i-1];render()}});
+      document.getElementById('betUp').addEventListener('click',()=>{const i=bets.indexOf(bet);if(i<bets.length-1){bet=bets[i+1];render()}});
+      machineOptions.forEach(button=>button.addEventListener('click',()=>selectMachine(button.dataset.machine)));
+      spinBtn.addEventListener('click',spin);
+      document.getElementById('resetBtn').addEventListener('click',()=>{if(busy)return;credits=1000;bet=25;multiplierEl.textContent='×1';winEl.innerHTML='—<small>枚</small>';resultEl.className='result';resultEl.textContent='已重新開始，祝你好運！';machine.classList.remove('jackpot');render()});
+      document.getElementById('soundBtn').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'♫':'♩';e.currentTarget.setAttribute('aria-label',sound?'關閉音效':'開啟音效');if(sound)chirp(520,.12)});
+      document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!['BUTTON','INPUT'].includes(document.activeElement.tagName)){e.preventDefault();spin()}});
+      render();
+    })();
+  </script>
+</body>
+</html>
